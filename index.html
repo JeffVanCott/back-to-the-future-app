@@ -501,6 +501,7 @@
               <button class="chip" type="button" data-difficulty="easy">Easy</button>
               <button class="chip" type="button" data-difficulty="medium">Medium</button>
               <button class="chip" type="button" data-difficulty="hard">Hard Mode</button>
+              <button class="chip" type="button" data-difficulty="expert">Expert</button>
             </div>
           </div>
         </div>
@@ -690,6 +691,216 @@
         },
         {
           type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "What model camcorder does Marty use to record Doc's experiment in the first movie?",
+          answers: ["JVC GR-C1", "Sony Handycam CCD-V8", "Panasonic OmniMovie", "Canon VM-E2"],
+          correct: "JVC GR-C1",
+          note: "That shoulder-mounted JVC camcorder is one of the most recognizable period props in the film.",
+          media: { kind: "clue", text: "Experiment Recording" }
+        },
+        {
+          type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "Which single object does Marty destroy in 1955 that changes Twin Pines Mall into Lone Pine Mall?",
+          answers: ["One of Peabody's pine trees", "A gas station sign", "A barn weather vane", "A road marker"],
+          correct: "One of Peabody's pine trees",
+          note: "A tiny act of accidental landscaping makes a permanent change to 1985.",
+          media: { kind: "clue", text: "Lone Pine" }
+        },
+        {
+          type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "What is the full name of the band playing the Enchantment Under the Sea dance?",
+          answers: ["Marvin Berry and the Starlighters", "The Pinheads", "The Hill Valley Four", "The Sea Enchanters"],
+          correct: "Marvin Berry and the Starlighters",
+          note: "Marty only borrows the spotlight after Marvin Berry and the Starlighters have already started the night.",
+          media: { kind: "clue", text: "Dance Band" }
+        },
+        {
+          type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "What town slogan appears on the 2015 Hill Valley welcome sign?",
+          answers: ["A Nice Place to Live", "The Future Starts Here", "Tomorrow Lives Here", "Progress Through Time"],
+          correct: "A Nice Place to Live",
+          note: "Hill Valley keeps its relentlessly civic slogan even while the timelines keep mutating.",
+          media: { kind: "clue", text: "Welcome Sign" }
+        },
+        {
+          type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "What is the name of Doc Brown's dog in 1955, before Einstein?",
+          answers: ["Copernicus", "Newton", "Galileo", "Tesla"],
+          correct: "Copernicus",
+          note: "Doc clearly has a brand when it comes to naming dogs after scientific minds.",
+          media: { kind: "clue", text: "1955 Lab" }
+        },
+        {
+          type: "images",
+          difficulty: "hard",
+          category: "Image Clue",
+          prompt: "This courthouse-square image points back to what exact date in Hill Valley history?",
+          answers: ["November 5, 1955", "October 21, 2015", "September 2, 1885", "November 12, 1955"],
+          correct: "November 5, 1955",
+          note: "That date matters because it is the day Doc conceived the flux capacitor.",
+          media: { kind: "image", src: media.courthouse, badge: "Historic Date" }
+        },
+        {
+          type: "quote",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "Which Tannen ancestor is called \"Mad Dog\" in Part III?",
+          answers: ["Buford Tannen", "Griff Tannen", "Biff Tannen", "Match Tannen"],
+          correct: "Buford Tannen",
+          note: "Buford hates the nickname, which naturally makes everyone want to say it more.",
+          media: { kind: "image", src: media.partThree, badge: "1885 Trouble" }
+        },
+        {
+          type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "What future neighborhood do Marty and Jennifer live in during Part II?",
+          answers: ["Hilldale", "Lyon Estates", "Twin Pines", "Eastwood Heights"],
+          correct: "Hilldale",
+          note: "The movie goes out of its way to show Hilldale as a place that looked better on the brochure.",
+          media: { kind: "clue", text: "Future Address" }
+        },
+        {
+          type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "What document arrives by Western Union at the end of Part II?",
+          answers: ["A letter from Doc", "A deed to the mine", "A railroad map", "A newspaper clipping"],
+          correct: "A letter from Doc",
+          note: "That letter is the hinge that swings the story straight into Part III.",
+          media: { kind: "clue", text: "Western Union" }
+        },
+        {
+          type: "fact",
+          difficulty: "hard",
+          category: "Deep Cut",
+          prompt: "What object does old Biff steal from Marty in 2015 to alter the timeline?",
+          answers: ["The sports almanac", "The hoverboard", "The DeLorean keys", "A future newspaper"],
+          correct: "The sports almanac",
+          note: "One petty theft from old Biff is enough to make the entire timeline go feral.",
+          media: { kind: "clue", text: "Stolen in 2015" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What exact date does Doc enter as the destination time when he first demonstrates the DeLorean to Marty and Einstein?",
+          answers: ["November 5, 1955", "October 26, 1985", "October 21, 2015", "September 2, 1885"],
+          correct: "November 5, 1955",
+          note: "Doc sets the destination to the day he invented the flux capacitor.",
+          media: { kind: "clue", text: "Destination Time" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What is the full name of the school dance where Marty must repair his parents' future?",
+          answers: ["Enchantment Under the Sea Dance", "Hill Valley Spring Formal", "Sea of Love Dance", "Neptune Night Social"],
+          correct: "Enchantment Under the Sea Dance",
+          note: "The whole McFly future basically hangs on that one dance card.",
+          media: { kind: "clue", text: "Dance Card" }
+        },
+        {
+          type: "quote",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "Which exact two-word phrase does Biff use when knocking on George's head?",
+          answers: ["Hello? Anybody home?", "Wake up, McFly?", "Anybody in there?", "Knock knock, McFly?"],
+          correct: "Hello? Anybody home?",
+          note: "It is one of Biff's most repeated bits of humiliation.",
+          media: { kind: "clue", text: "Biff Routine" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What is the name of the school principal who repeatedly calls Marty and George slackers?",
+          answers: ["Gerald Strickland", "Marshall Strickland", "Sam Strickland", "Eldon Strickland"],
+          correct: "Gerald Strickland",
+          note: "Principal Gerald Strickland carries the same disapproving energy across generations.",
+          media: { kind: "clue", text: "Slacker Alert" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What is the exact name of the book Marty buys in 2015 before old Biff steals it?",
+          answers: ["Gray's Sports Almanac", "Sports Almanac 2000", "Hill Valley Sports Record", "Future Winners Annual"],
+          correct: "Gray's Sports Almanac",
+          note: "The full prop name matters because old Biff knows exactly what kind of weapon it is.",
+          media: { kind: "clue", text: "2015 Souvenir" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "Which song do Marty and the Pinheads perform for the Battle of the Bands audition at the start of the first movie?",
+          answers: ["The Power of Love", "Johnny B. Goode", "Earth Angel", "Back in Time"],
+          correct: "The Power of Love",
+          note: "The band gets cut off before the song gets very far, but it is definitely The Power of Love.",
+          media: { kind: "clue", text: "Battle of the Bands" }
+        },
+        {
+          type: "images",
+          difficulty: "expert",
+          category: "Expert Image",
+          prompt: "This hoverboard prop most directly recalls which 2015 chase location?",
+          answers: ["Hill Valley town square", "The clock tower roof", "Doc's future lab", "The McFly garage"],
+          correct: "Hill Valley town square",
+          note: "The hoverboard chase tears through the center of 2015 Hill Valley.",
+          media: { kind: "image", src: media.hoverboard, badge: "Square Chase" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What alias does Marty use in 1955 that Lorraine mistakes for his actual name?",
+          answers: ["Calvin Klein", "Clint Eastwood", "Levi Strauss", "Marty Junior"],
+          correct: "Calvin Klein",
+          note: "Lorraine reads it off the waistband and never looks back.",
+          media: { kind: "clue", text: "Name Mix-Up" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What does Doc use to power the DeLorean before the Mr. Fusion upgrade?",
+          answers: ["Plutonium", "Gasoline", "Uranium", "Lightning only"],
+          correct: "Plutonium",
+          note: "The original setup is much more dangerous and much less kitchen-friendly than Mr. Fusion.",
+          media: { kind: "clue", text: "Original Fuel" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What future family member is Marty trying to stop from making a disastrous decision in Part II?",
+          answers: ["His son", "His daughter", "His brother", "His father"],
+          correct: "His son",
+          note: "Doc drags Marty into 2015 because of trouble involving Marty Jr.",
+          media: { kind: "clue", text: "Future Family" }
+        },
+        {
+          type: "fact",
+          difficulty: "expert",
+          category: "Expert",
+          prompt: "What is the name of the 1985 shopping center before Marty changes the timeline?",
+          answers: ["Twin Pines Mall", "Lone Pine Mall", "Hill Valley Mall", "Peabody Plaza"],
+          correct: "Twin Pines Mall",
+          note: "Only after Marty flattens a tree in 1955 does the name become Lone Pine Mall.",
+          media: { kind: "clue", text: "Mall Sign" }
+        },
+        {
+          type: "fact",
           difficulty: "medium",
           category: "Fact",
           prompt: "Which character does Doc fall in love with in 1885?",
@@ -748,6 +959,7 @@
       function humanDifficulty(value) {
         if (value === "all") return "All Levels";
         if (value === "hard") return "Hard Mode";
+        if (value === "expert") return "Expert";
         return value.charAt(0).toUpperCase() + value.slice(1);
       }
 
