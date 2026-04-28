@@ -668,6 +668,66 @@
           media: { kind: "image", src: media.courthouse, badge: "Hill Valley" }
         },
         {
+          type: "quote",
+          difficulty: "easy",
+          category: "Quote",
+          prompt: "Who is most associated with saying, \"This is heavy\"?",
+          answers: ["Marty McFly", "Doc Brown", "Biff Tannen", "George McFly"],
+          correct: "Marty McFly",
+          note: "Marty says it so often that Doc starts treating it like a scientific problem.",
+          media: { kind: "image", src: media.studioCar, badge: "Marty Energy" }
+        },
+        {
+          type: "images",
+          difficulty: "easy",
+          category: "Image Clue",
+          prompt: "This hoverboard image belongs most directly to which movie?",
+          answers: ["Back to the Future", "Part II", "Part III", "All three"],
+          correct: "Part II",
+          note: "The hoverboard is one of Part II's signature 2015 visuals.",
+          media: { kind: "image", src: media.hoverboard, badge: "2015 Chase" }
+        },
+        {
+          type: "fact",
+          difficulty: "easy",
+          category: "Fact",
+          prompt: "What is the name of Marty's scientist friend?",
+          answers: ["Doc Brown", "Biff Tannen", "George McFly", "Goldie Wilson"],
+          correct: "Doc Brown",
+          note: "Doc is the friend who makes time travel seem like a reasonable hobby.",
+          media: { kind: "image", src: media.deLorean, badge: "Best Friend" }
+        },
+        {
+          type: "images",
+          difficulty: "easy",
+          category: "Image Clue",
+          prompt: "This western DeLorean image points to which trilogy entry?",
+          answers: ["Back to the Future", "Part II", "Part III", "None of them"],
+          correct: "Part III",
+          note: "The railroad-era DeLorean is pure Part III chaos.",
+          media: { kind: "image", src: media.partThree, badge: "1885" }
+        },
+        {
+          type: "quote",
+          difficulty: "easy",
+          category: "Quote",
+          prompt: "Who says, \"Great Scott!\" all the time?",
+          answers: ["Doc Brown", "Marty McFly", "Biff Tannen", "Principal Strickland"],
+          correct: "Doc Brown",
+          note: "That line is practically Doc's ringtone.",
+          media: { kind: "image", src: media.frontWheel, badge: "Doc Mode" }
+        },
+        {
+          type: "fact",
+          difficulty: "easy",
+          category: "Fact",
+          prompt: "What kind of car becomes the time machine?",
+          answers: ["DeLorean", "Mustang", "Cadillac", "Corvette"],
+          correct: "DeLorean",
+          note: "Doc chose a DeLorean because, naturally, subtlety was never the plan.",
+          media: { kind: "image", src: media.studioCars, badge: "Time Machine" }
+        },
+        {
           type: "fact",
           difficulty: "medium",
           category: "Timeline",
@@ -988,6 +1048,56 @@
           media: { kind: "image", src: media.floridaCar, badge: "Universal Display" }
         },
         {
+          type: "quote",
+          difficulty: "expert",
+          category: "Expert Quote",
+          prompt: "Who says, \"Roads? Where we're going, we don't need roads\"?",
+          answers: ["Doc Brown", "Marty McFly", "Biff Tannen", "George McFly"],
+          correct: "Doc Brown",
+          note: "Doc gets the final word of the first movie, and he makes it count.",
+          media: { kind: "image", src: media.studioCar, badge: "Final Line" }
+        },
+        {
+          type: "images",
+          difficulty: "expert",
+          category: "Expert Image",
+          prompt: "This Part III DeLorean image points most directly to which year setting?",
+          answers: ["1885", "1955", "1985", "2015"],
+          correct: "1885",
+          note: "The westernized DeLorean is your dead giveaway that the story has landed in 1885.",
+          media: { kind: "image", src: media.partThree, badge: "Old West" }
+        },
+        {
+          type: "quote",
+          difficulty: "expert",
+          category: "Expert Quote",
+          prompt: "Who says, \"Your kids, Marty. Something's got to be done about your kids!\"?",
+          answers: ["Doc Brown", "Jennifer Parker", "Biff Tannen", "Lorraine McFly"],
+          correct: "Doc Brown",
+          note: "That warning is what launches the whole Part II future trip.",
+          media: { kind: "image", src: media.studioCars, badge: "Future Warning" }
+        },
+        {
+          type: "images",
+          difficulty: "expert",
+          category: "Expert Image",
+          prompt: "This Sports Almanac image is tied to which character's timeline sabotage?",
+          answers: ["Old Biff Tannen", "George McFly", "Needles", "Marshal Strickland"],
+          correct: "Old Biff Tannen",
+          note: "Old Biff weaponizes the almanac to hand his younger self a monstrous advantage.",
+          media: { kind: "image", src: media.almanac, badge: "Timeline Weapon" }
+        },
+        {
+          type: "quote",
+          difficulty: "expert",
+          category: "Expert Quote",
+          prompt: "Who says, \"If you put your mind to it, you can accomplish anything\"?",
+          answers: ["George McFly", "Doc Brown", "Marty McFly", "Lorraine McFly"],
+          correct: "George McFly",
+          note: "George's confidence arc comes back around in one of the trilogy's sweetest payoffs.",
+          media: { kind: "clue", text: "George's Advice" }
+        },
+        {
           type: "fact",
           difficulty: "medium",
           category: "Fact",
@@ -1062,6 +1172,24 @@
           enabledDifficulties.includes(question.difficulty) &&
           question.difficulty === state.difficulty
         );
+      }
+
+      function buildMixedRound(pool) {
+        const quotes = shuffle(pool.filter((question) => question.type === "quote"));
+        const facts = shuffle(pool.filter((question) => question.type === "fact"));
+        const images = shuffle(pool.filter((question) => question.type === "images"));
+        const selected = [];
+
+        if (quotes.length) selected.push(quotes.pop());
+        if (images.length) selected.push(images.pop());
+        if (facts.length) selected.push(facts.pop());
+
+        const remaining = shuffle([...quotes, ...facts, ...images]);
+        while (selected.length < Math.min(state.roundSize, pool.length) && remaining.length) {
+          selected.push(remaining.pop());
+        }
+
+        return shuffle(selected);
       }
 
       function updateMeters() {
@@ -1231,7 +1359,7 @@
 
       function buildRound() {
         const pool = currentPool();
-        state.round = shuffle(pool).slice(0, Math.min(state.roundSize, pool.length));
+        state.round = buildMixedRound(pool);
         state.index = 0;
         state.score = 0;
         state.streak = 0;
