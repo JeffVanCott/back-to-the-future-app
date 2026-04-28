@@ -57,6 +57,12 @@
         padding: 18px 0 34px;
       }
 
+      .landing-view,
+      .play-view {
+        display: grid;
+        gap: 18px;
+      }
+
       .hero {
         display: grid;
         grid-template-columns: minmax(280px, 420px) 1fr;
@@ -125,6 +131,39 @@
         margin-top: 6px;
       }
 
+      .setup-panel,
+      .play-header {
+        border: 3px solid var(--line);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        background: rgba(255, 248, 234, 0.92);
+      }
+
+      .setup-panel {
+        display: grid;
+        gap: 16px;
+        padding: 18px;
+      }
+
+      .setup-intro {
+        display: grid;
+        gap: 6px;
+      }
+
+      .setup-intro h2,
+      .play-header h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .setup-intro p,
+      .play-header p {
+        margin: 0;
+        color: #4a3d34;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+
       .button,
       .chip,
       .answer {
@@ -148,11 +187,24 @@
         background: rgba(255, 248, 234, 0.78);
       }
 
+      .play-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+      }
+
+      .play-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
       .toolbar {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
-        margin: 18px 0;
       }
 
       .meter,
@@ -411,9 +463,14 @@
         }
 
         .hero,
+        .play-header,
         .toolbar,
         .quiz-layout {
           grid-template-columns: 1fr;
+        }
+
+        .play-header {
+          display: grid;
         }
 
         .hero-media {
@@ -442,101 +499,132 @@
   </head>
   <body>
     <main class="page">
-      <section class="hero">
-        <div class="hero-media">
-          <img
-            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/DeLorean_Replica_Kovacs_Time_Machine.png?width=1200"
-            alt="DeLorean time machine replica"
-          >
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow">For Patrick</p>
-          <h1>Back to the Future Quiz</h1>
-          <p>
-            A simple, shareable time-travel challenge with quotes, image clues, and trilogy facts.
-            Pick a mode, choose your difficulty, and see whether Patrick belongs in the Hill Valley Hall of Fame.
-          </p>
-          <div class="hero-actions">
-            <button class="button button-primary" id="startButton" type="button">Start Quiz</button>
-            <button class="button button-secondary" id="restartHeroButton" type="button">New Round</button>
+      <section class="landing-view" id="landingView">
+        <section class="hero">
+          <div class="hero-media">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:Redirect/file/DeLorean_Replica_Kovacs_Time_Machine.png?width=1200"
+              alt="DeLorean time machine replica"
+            >
           </div>
-        </div>
-      </section>
-
-      <section class="toolbar">
-        <div class="meter">
-          <div>
-            <div class="meter-label">Score</div>
-            <div class="meter-value" id="scoreValue">0</div>
-          </div>
-          <div>
-            <div class="meter-label">Streak</div>
-            <div class="meter-value" id="streakValue">0</div>
-          </div>
-        </div>
-        <div class="meter">
-          <div>
-            <div class="meter-label">Question</div>
-            <div class="meter-value" id="progressValue">1 / 10</div>
-          </div>
-          <div>
-            <div class="meter-label">Timer</div>
-            <div class="meter-value" id="timerValue">25</div>
-          </div>
-        </div>
-        <div class="controls">
-          <div class="control-row">
-            <label>Round Type</label>
-            <div class="segmented" id="modeControls">
-              <button class="chip active" type="button" data-mode="mixed">Mixed</button>
-              <button class="chip" type="button" data-mode="quotes">Quotes</button>
-              <button class="chip" type="button" data-mode="facts">Facts</button>
-              <button class="chip" type="button" data-mode="images">Images</button>
+          <div class="hero-copy">
+            <p class="eyebrow">For Patrick</p>
+            <h1>Back to the Future Quiz</h1>
+            <p>
+              A polished little time-travel challenge built for phones first. Pick how Patrick should play,
+              choose how brutal the questions should get, and then launch straight into the round.
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="startButton" type="button">Start This Round</button>
+              <button class="button button-secondary" id="randomStartButton" type="button">Surprise Me</button>
             </div>
           </div>
-          <div class="control-row">
-            <label>Difficulty</label>
-            <div class="segmented" id="difficultyControls">
-              <button class="chip active" type="button" data-difficulty="all">All</button>
-              <button class="chip" type="button" data-difficulty="easy">Easy</button>
-              <button class="chip" type="button" data-difficulty="medium">Medium</button>
-              <button class="chip" type="button" data-difficulty="hard">Hard Mode</button>
-              <button class="chip" type="button" data-difficulty="expert">Expert</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="quiz-layout">
-        <section class="media-panel" aria-label="Question media">
-          <div class="media-display" id="mediaDisplay"></div>
         </section>
 
-        <section class="quiz-panel" aria-live="polite">
-          <div class="topline">
-            <span id="categoryLabel">Mixed</span>
-            <span id="difficultyLabel">All Levels</span>
+        <section class="setup-panel">
+          <div class="setup-intro">
+            <h2>Choose the Experience</h2>
+            <p>Set the quiz style before the game starts. These preferences control the whole round.</p>
           </div>
-          <h2 class="prompt" id="promptText">Press Start Quiz to begin Patrick's time-travel challenge.</h2>
-          <div class="answers hidden" id="answers"></div>
-          <p class="feedback" id="feedbackText">Ten questions per round. No build step. No nonsense. Just flux-capacitor energy.</p>
-          <div class="panel-actions">
-            <button class="button button-primary" id="nextButton" type="button" disabled>Next Question</button>
+          <div class="controls">
+            <div class="control-row">
+              <label>Round Type</label>
+              <div class="segmented" id="modeControls">
+                <button class="chip active" type="button" data-mode="mixed">Mixed</button>
+                <button class="chip" type="button" data-mode="quotes">Quotes</button>
+                <button class="chip" type="button" data-mode="facts">Facts</button>
+                <button class="chip" type="button" data-mode="images">Images</button>
+              </div>
+            </div>
+            <div class="control-row">
+              <label>Difficulty</label>
+              <div class="segmented" id="difficultyControls">
+                <button class="chip active" type="button" data-difficulty="all">All</button>
+                <button class="chip" type="button" data-difficulty="easy">Easy</button>
+                <button class="chip" type="button" data-difficulty="medium">Medium</button>
+                <button class="chip" type="button" data-difficulty="hard">Hard Mode</button>
+                <button class="chip" type="button" data-difficulty="expert">Expert</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="notes">
+          <h2>Share Notes</h2>
+          <p>
+            This version is a single static file for easy Netlify hosting. Real-world image sources are pulled from Wikimedia Commons.
+            That means the page can be deployed by publishing the project root directly. Image credits:
+            <a href="https://commons.wikimedia.org/wiki/File:DeLorean_Replica_Kovacs_Time_Machine.png">DeLorean replica</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:Universal_Studios,_1991,_Back_To_The_Future,_Courthouse_Square_2.jpg">Courthouse Square</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:Back_To_the_Future_Part_III_DeLorean.jpg">Part III DeLorean</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:Prop_Department_-_Back_To_The_Future_Hoverboard_(2561987496).jpg">Hoverboard prop</a>.
+          </p>
+        </section>
+      </section>
+
+      <section class="play-view hidden" id="playView">
+        <section class="play-header">
+          <div>
+            <h2>Round In Progress</h2>
+            <p id="playSummary">Mixed mode, all levels, ten questions.</p>
+          </div>
+          <div class="play-header-actions">
+            <button class="button button-secondary" id="backToSetupButton" type="button">Back to Setup</button>
             <button class="button button-secondary" id="restartButton" type="button">Restart Round</button>
           </div>
         </section>
-      </section>
 
-      <section class="notes">
-        <h2>Share Notes</h2>
-        <p>
-          This version is a single static file for easy Netlify hosting. Real-world image sources are pulled from Wikimedia Commons.
-          That means the page can be deployed by publishing the project root directly. Image credits:
-          <a href="https://commons.wikimedia.org/wiki/File:DeLorean_Replica_Kovacs_Time_Machine.png">DeLorean replica</a>,
-          <a href="https://commons.wikimedia.org/wiki/File:Universal_Studios,_1991,_Back_To_The_Future,_Courthouse_Square_2.jpg">Courthouse Square</a>,
-          <a href="https://commons.wikimedia.org/wiki/File:Back_To_the_Future_Part_III_DeLorean.jpg">Part III DeLorean</a>,
-          <a href="https://commons.wikimedia.org/wiki/File:Prop_Department_-_Back_To_The_Future_Hoverboard_(2561987496).jpg">Hoverboard prop</a>.
-        </p>
+        <section class="toolbar">
+          <div class="meter">
+            <div>
+              <div class="meter-label">Score</div>
+              <div class="meter-value" id="scoreValue">0</div>
+            </div>
+            <div>
+              <div class="meter-label">Streak</div>
+              <div class="meter-value" id="streakValue">0</div>
+            </div>
+          </div>
+          <div class="meter">
+            <div>
+              <div class="meter-label">Question</div>
+              <div class="meter-value" id="progressValue">1 / 10</div>
+            </div>
+            <div>
+              <div class="meter-label">Timer</div>
+              <div class="meter-value" id="timerValue">25</div>
+            </div>
+          </div>
+          <div class="meter">
+            <div>
+              <div class="meter-label">Mode</div>
+              <div class="meter-value" id="roundModeValue">Mixed</div>
+            </div>
+            <div>
+              <div class="meter-label">Difficulty</div>
+              <div class="meter-value" id="roundDifficultyValue">All</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="quiz-layout">
+          <section class="media-panel" aria-label="Question media">
+            <div class="media-display" id="mediaDisplay"></div>
+          </section>
+
+          <section class="quiz-panel" aria-live="polite">
+            <div class="topline">
+              <span id="categoryLabel">Mixed</span>
+              <span id="difficultyLabel">All Levels</span>
+            </div>
+            <h2 class="prompt" id="promptText">Press Start Quiz to begin Patrick's time-travel challenge.</h2>
+            <div class="answers hidden" id="answers"></div>
+            <p class="feedback" id="feedbackText">Ten questions per round. No build step. No nonsense. Just flux-capacitor energy.</p>
+            <div class="panel-actions">
+              <button class="button button-primary" id="nextButton" type="button" disabled>Next Question</button>
+            </div>
+          </section>
+        </section>
       </section>
     </main>
 
@@ -935,8 +1023,11 @@
         started: false
       };
 
+      const landingView = document.getElementById("landingView");
+      const playView = document.getElementById("playView");
       const startButton = document.getElementById("startButton");
-      const restartHeroButton = document.getElementById("restartHeroButton");
+      const randomStartButton = document.getElementById("randomStartButton");
+      const backToSetupButton = document.getElementById("backToSetupButton");
       const restartButton = document.getElementById("restartButton");
       const nextButton = document.getElementById("nextButton");
       const modeControls = document.getElementById("modeControls");
@@ -951,6 +1042,9 @@
       const answers = document.getElementById("answers");
       const feedbackText = document.getElementById("feedbackText");
       const mediaDisplay = document.getElementById("mediaDisplay");
+      const playSummary = document.getElementById("playSummary");
+      const roundModeValue = document.getElementById("roundModeValue");
+      const roundDifficultyValue = document.getElementById("roundDifficultyValue");
 
       function shuffle(list) {
         return [...list].sort(() => Math.random() - 0.5);
@@ -961,6 +1055,20 @@
         if (value === "hard") return "Hard Mode";
         if (value === "expert") return "Expert";
         return value.charAt(0).toUpperCase() + value.slice(1);
+      }
+
+      function humanMode(value) {
+        if (value === "mixed") return "Mixed";
+        if (value === "quotes") return "Quotes";
+        if (value === "facts") return "Facts";
+        if (value === "images") return "Images";
+        return value;
+      }
+
+      function updateRoundSummary() {
+        playSummary.textContent = `${humanMode(state.mode)} mode, ${humanDifficulty(state.difficulty).toLowerCase()}, ${state.roundSize} questions.`;
+        roundModeValue.textContent = humanMode(state.mode);
+        roundDifficultyValue.textContent = state.difficulty === "all" ? "All" : humanDifficulty(state.difficulty);
       }
 
       function currentPool() {
@@ -1023,6 +1131,18 @@
         answers.classList.add("hidden");
         nextButton.disabled = true;
         renderMedia({ kind: "clue", text: scoreBand });
+      }
+
+      function showLandingView() {
+        clearInterval(state.timerId);
+        landingView.classList.remove("hidden");
+        playView.classList.add("hidden");
+      }
+
+      function showPlayView() {
+        landingView.classList.add("hidden");
+        playView.classList.remove("hidden");
+        updateRoundSummary();
       }
 
       function chooseAnswer(button, choice, question) {
@@ -1133,6 +1253,7 @@
         state.score = 0;
         state.streak = 0;
         state.started = true;
+        showPlayView();
         showQuestion();
         updateMeters();
       }
@@ -1144,8 +1265,17 @@
       }
 
       startButton.addEventListener("click", buildRound);
-      restartHeroButton.addEventListener("click", buildRound);
+      randomStartButton.addEventListener("click", () => {
+        const modes = ["mixed", "quotes", "facts", "images"];
+        const difficulties = ["all", "easy", "medium", "hard", "expert"];
+        state.mode = modes[Math.floor(Math.random() * modes.length)];
+        state.difficulty = difficulties[Math.floor(Math.random() * difficulties.length)];
+        setActive(modeControls, "mode", state.mode);
+        setActive(difficultyControls, "difficulty", state.difficulty);
+        buildRound();
+      });
       restartButton.addEventListener("click", buildRound);
+      backToSetupButton.addEventListener("click", showLandingView);
 
       nextButton.addEventListener("click", () => {
         state.index += 1;
@@ -1169,6 +1299,7 @@
       });
 
       renderMedia({ kind: "clue", text: "Patrick's Quiz" });
+      updateRoundSummary();
       updateMeters();
     </script>
   </body>
