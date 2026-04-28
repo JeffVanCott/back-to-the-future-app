@@ -524,25 +524,13 @@
         <section class="setup-panel">
           <div class="setup-intro">
             <h2>Choose the Experience</h2>
-            <p>Set the quiz style before the game starts. These preferences control the whole round.</p>
+            <p>Choose the difficulty before the game starts. Each round will include a mix of quotes, facts, and image clues.</p>
           </div>
           <div class="controls">
             <div class="control-row">
-              <label>Round Type</label>
-              <div class="segmented" id="modeControls">
-                <button class="chip active" type="button" data-mode="mixed">Mixed</button>
-                <button class="chip" type="button" data-mode="quotes">Quotes</button>
-                <button class="chip" type="button" data-mode="facts">Facts</button>
-                <button class="chip" type="button" data-mode="images">Images</button>
-              </div>
-            </div>
-            <div class="control-row">
               <label>Difficulty</label>
               <div class="segmented" id="difficultyControls">
-                <button class="chip active" type="button" data-difficulty="all">All</button>
-                <button class="chip" type="button" data-difficulty="easy">Easy</button>
-                <button class="chip" type="button" data-difficulty="medium">Medium</button>
-                <button class="chip" type="button" data-difficulty="hard">Hard Mode</button>
+                <button class="chip active" type="button" data-difficulty="easy">Easy</button>
                 <button class="chip" type="button" data-difficulty="expert">Expert</button>
               </div>
             </div>
@@ -555,9 +543,14 @@
             This version is a single static file for easy Netlify hosting. Real-world image sources are pulled from Wikimedia Commons.
             That means the page can be deployed by publishing the project root directly. Image credits:
             <a href="https://commons.wikimedia.org/wiki/File:DeLorean_Replica_Kovacs_Time_Machine.png">DeLorean replica</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:Back_to_the_Future_DeLorean.jpg">studio car</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:Back_to_the_Future_studio_cars_(2011).jpg">studio cars</a>,
             <a href="https://commons.wikimedia.org/wiki/File:Universal_Studios,_1991,_Back_To_The_Future,_Courthouse_Square_2.jpg">Courthouse Square</a>,
             <a href="https://commons.wikimedia.org/wiki/File:Back_To_the_Future_Part_III_DeLorean.jpg">Part III DeLorean</a>,
-            <a href="https://commons.wikimedia.org/wiki/File:Prop_Department_-_Back_To_The_Future_Hoverboard_(2561987496).jpg">Hoverboard prop</a>.
+            <a href="https://commons.wikimedia.org/wiki/File:Prop_Department_-_Back_To_The_Future_Hoverboard_(2561987496).jpg">hoverboard prop</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:Grays_Sports_Almanac_Back_to_the_Future.jpg">Gray's Sports Almanac</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:Back_to_the_Future_DeLorean_-_Universal_Studios_Florida.jpg">Universal Studios Florida DeLorean</a>,
+            <a href="https://commons.wikimedia.org/wiki/File:DeLorean_Back_to_the_Future_Time_Machine_Front_Wheel.jpg">time machine wheel detail</a>.
           </p>
         </section>
       </section>
@@ -566,7 +559,7 @@
         <section class="play-header">
           <div>
             <h2>Round In Progress</h2>
-            <p id="playSummary">Mixed mode, all levels, ten questions.</p>
+            <p id="playSummary">Mixed question round, easy difficulty, ten questions.</p>
           </div>
           <div class="play-header-actions">
             <button class="button button-secondary" id="backToSetupButton" type="button">Back to Setup</button>
@@ -597,8 +590,8 @@
           </div>
           <div class="meter">
             <div>
-              <div class="meter-label">Mode</div>
-              <div class="meter-value" id="roundModeValue">Mixed</div>
+              <div class="meter-label">Round</div>
+              <div class="meter-value">Mixed</div>
             </div>
             <div>
               <div class="meter-label">Difficulty</div>
@@ -633,8 +626,15 @@
         deLorean: "https://commons.wikimedia.org/wiki/Special:Redirect/file/DeLorean_Replica_Kovacs_Time_Machine.png?width=1200",
         courthouse: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Universal_Studios,_1991,_Back_To_The_Future,_Courthouse_Square_2.jpg?width=1200",
         partThree: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Back_To_the_Future_Part_III_DeLorean.jpg?width=1200",
-        hoverboard: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Prop_Department_-_Back_To_The_Future_Hoverboard_(2561987496).jpg?width=1200"
+        hoverboard: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Prop_Department_-_Back_To_The_Future_Hoverboard_(2561987496).jpg?width=1200",
+        studioCar: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Back_to_the_Future_DeLorean.jpg?width=1200",
+        studioCars: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Back_to_the_Future_studio_cars_(2011).jpg?width=1200",
+        almanac: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Grays_Sports_Almanac_Back_to_the_Future.jpg?width=1200",
+        floridaCar: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Back_to_the_Future_DeLorean_-_Universal_Studios_Florida.jpg?width=1200",
+        frontWheel: "https://commons.wikimedia.org/wiki/Special:Redirect/file/DeLorean_Back_to_the_Future_Time_Machine_Front_Wheel.jpg?width=1200"
       };
+
+      const enabledDifficulties = ["easy", "expert"];
 
       const questions = [
         {
@@ -655,7 +655,7 @@
           answers: ["77 mph", "88 mph", "95 mph", "100 mph"],
           correct: "88 mph",
           note: "88 mph is the trilogy's most famous dashboard number.",
-          media: { kind: "image", src: media.deLorean, badge: "Core Trivia" }
+          media: { kind: "image", src: media.studioCar, badge: "Studio Car" }
         },
         {
           type: "images",
@@ -925,7 +925,7 @@
           answers: ["Gray's Sports Almanac", "Sports Almanac 2000", "Hill Valley Sports Record", "Future Winners Annual"],
           correct: "Gray's Sports Almanac",
           note: "The full prop name matters because old Biff knows exactly what kind of weapon it is.",
-          media: { kind: "clue", text: "2015 Souvenir" }
+          media: { kind: "image", src: media.almanac, badge: "Sports Almanac" }
         },
         {
           type: "fact",
@@ -965,7 +965,7 @@
           answers: ["Plutonium", "Gasoline", "Uranium", "Lightning only"],
           correct: "Plutonium",
           note: "The original setup is much more dangerous and much less kitchen-friendly than Mr. Fusion.",
-          media: { kind: "clue", text: "Original Fuel" }
+          media: { kind: "image", src: media.frontWheel, badge: "Time Machine Detail" }
         },
         {
           type: "fact",
@@ -975,7 +975,7 @@
           answers: ["His son", "His daughter", "His brother", "His father"],
           correct: "His son",
           note: "Doc drags Marty into 2015 because of trouble involving Marty Jr.",
-          media: { kind: "clue", text: "Future Family" }
+          media: { kind: "image", src: media.studioCars, badge: "Part II Cars" }
         },
         {
           type: "fact",
@@ -985,7 +985,7 @@
           answers: ["Twin Pines Mall", "Lone Pine Mall", "Hill Valley Mall", "Peabody Plaza"],
           correct: "Twin Pines Mall",
           note: "Only after Marty flattens a tree in 1955 does the name become Lone Pine Mall.",
-          media: { kind: "clue", text: "Mall Sign" }
+          media: { kind: "image", src: media.floridaCar, badge: "Universal Display" }
         },
         {
           type: "fact",
@@ -1010,8 +1010,7 @@
       ];
 
       const state = {
-        mode: "mixed",
-        difficulty: "all",
+        difficulty: "easy",
         roundSize: 10,
         round: [],
         index: 0,
@@ -1030,7 +1029,6 @@
       const backToSetupButton = document.getElementById("backToSetupButton");
       const restartButton = document.getElementById("restartButton");
       const nextButton = document.getElementById("nextButton");
-      const modeControls = document.getElementById("modeControls");
       const difficultyControls = document.getElementById("difficultyControls");
       const scoreValue = document.getElementById("scoreValue");
       const streakValue = document.getElementById("streakValue");
@@ -1043,7 +1041,6 @@
       const feedbackText = document.getElementById("feedbackText");
       const mediaDisplay = document.getElementById("mediaDisplay");
       const playSummary = document.getElementById("playSummary");
-      const roundModeValue = document.getElementById("roundModeValue");
       const roundDifficultyValue = document.getElementById("roundDifficultyValue");
 
       function shuffle(list) {
@@ -1051,34 +1048,20 @@
       }
 
       function humanDifficulty(value) {
-        if (value === "all") return "All Levels";
-        if (value === "hard") return "Hard Mode";
         if (value === "expert") return "Expert";
         return value.charAt(0).toUpperCase() + value.slice(1);
       }
 
-      function humanMode(value) {
-        if (value === "mixed") return "Mixed";
-        if (value === "quotes") return "Quotes";
-        if (value === "facts") return "Facts";
-        if (value === "images") return "Images";
-        return value;
-      }
-
       function updateRoundSummary() {
-        playSummary.textContent = `${humanMode(state.mode)} mode, ${humanDifficulty(state.difficulty).toLowerCase()}, ${state.roundSize} questions.`;
-        roundModeValue.textContent = humanMode(state.mode);
-        roundDifficultyValue.textContent = state.difficulty === "all" ? "All" : humanDifficulty(state.difficulty);
+        playSummary.textContent = `Mixed question round, ${humanDifficulty(state.difficulty).toLowerCase()} difficulty, ${state.roundSize} questions.`;
+        roundDifficultyValue.textContent = humanDifficulty(state.difficulty);
       }
 
       function currentPool() {
-        const modePool = state.mode === "mixed"
-          ? questions
-          : questions.filter((question) => question.type === state.mode);
-
-        return state.difficulty === "all"
-          ? modePool
-          : modePool.filter((question) => question.difficulty === state.difficulty);
+        return questions.filter((question) =>
+          enabledDifficulties.includes(question.difficulty) &&
+          question.difficulty === state.difficulty
+        );
       }
 
       function updateMeters() {
@@ -1202,7 +1185,7 @@
         clearInterval(state.timerId);
 
         if (!state.round.length) {
-          categoryLabel.textContent = state.mode === "mixed" ? "Mixed" : state.mode.replace(/^./, (m) => m.toUpperCase());
+          categoryLabel.textContent = "Mixed";
           difficultyLabel.textContent = humanDifficulty(state.difficulty);
           promptText.textContent = "No questions match that combination yet.";
           feedbackText.textContent = "Try another mode or difficulty.";
@@ -1266,11 +1249,8 @@
 
       startButton.addEventListener("click", buildRound);
       randomStartButton.addEventListener("click", () => {
-        const modes = ["mixed", "quotes", "facts", "images"];
-        const difficulties = ["all", "easy", "medium", "hard", "expert"];
-        state.mode = modes[Math.floor(Math.random() * modes.length)];
+        const difficulties = ["easy", "expert"];
         state.difficulty = difficulties[Math.floor(Math.random() * difficulties.length)];
-        setActive(modeControls, "mode", state.mode);
         setActive(difficultyControls, "difficulty", state.difficulty);
         buildRound();
       });
@@ -1280,14 +1260,6 @@
       nextButton.addEventListener("click", () => {
         state.index += 1;
         showQuestion();
-      });
-
-      modeControls.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-mode]");
-        if (!button) return;
-        state.mode = button.dataset.mode;
-        setActive(modeControls, "mode", state.mode);
-        if (state.started) buildRound();
       });
 
       difficultyControls.addEventListener("click", (event) => {
